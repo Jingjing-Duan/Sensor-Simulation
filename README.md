@@ -1,56 +1,180 @@
 # Rideau Canal Sensor Simulation
 
-This project simulates IoT sensor devices for the Rideau Canal and sends real-time telemetry data to Azure IoT Hub.
+## 1. Overview
 
-It is designed as a data source for a real-time monitoring system.
+This project simulates IoT sensor devices for the Rideau Canal.
 
----
+The simulator generates environmental data such as ice thickness, temperature, and snow accumulation, and sends the data to Azure IoT Hub in real time.
 
-## Project Overview
-
-The simulator generates environmental data for multiple canal locations, including:
-
-- Ice thickness
-- Surface temperature
-- Snow accumulation
-- External temperature
-
-Each simulated device represents a physical location along the Rideau Canal and continuously sends data to Azure IoT Hub.
+### Technologies Used
+- Python  
+- Azure IoT Device SDK (`azure-iot-device`)  
+- python-dotenv  
 
 ---
 
-## Features
+## 2. Prerequisites
 
-- Simulates multiple IoT devices (3 locations)
-- Generates real-time sensor data
-- Sends telemetry to Azure IoT Hub
-- Outputs structured JSON messages
-- Includes safety status (Safe / Caution / Danger)
+- Python 3.8 or higher  
+- Azure account  
+- Azure IoT Hub created  
+- Three registered IoT devices (one per location)  
 
 ---
 
-## Setup
+## 3. Installation
 
-### 1. Install dependencies
+Clone the repository:
 
+```bash
+git clone https://github.com/your-repo/sensor-simulation
+cd sensor-simulation
+```
+
+Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```  
+---
 
-### 2. Configure environment variables  
-Create a .env file based on .env.example
+## 4. Configuration
 
-### 3. Run the Simulator
-    python sensor_simulator.py
+Create a `.env` file based on `.env.example`:
+
+```env
+DEVICE_CONNECTION_STRING_DOW=
+DEVICE_CONNECTION_STRING_FIFTH=
+DEVICE_CONNECTION_STRING_NAC=
+INTERVAL=10
+```
+
+- Each device requires its own connection string  
+- Make sure variable names match the code  
+- Do NOT commit `.env` to GitHub  
+
+---
+
+## 5. Usage
+
+Run the simulator:
+
+```bash
+python sensor_simulator.py
+```
 
 
-## Sample Output
+The simulator will:
+- Connect to Azure IoT Hub  
+- Generate sensor data at regular intervals  
+- Send telemetry data for each location  
 
-{  
-  "location": "Dow's Lake",  
-  "iceThickness": 32.5,  
-  "surfaceTemperature": -4.2,  
-  "snowAccumulation": 3.1,  
-  "externalTemperature": -10.6,  
-  "timestamp": "2026-04-19T01:33:29.268679+00:00"  
-}  
+---
+
+## 6. Code Structure
+
+### Main File
+- `sensor_simulator.py`  
+  The main script that runs the simulation and sends data  
+
+---
+
+### Key Components
+
+#### `generate_sensor_data(location)`
+Generates random sensor values for a specific location.
+
+#### `get_status(iceThickness)`
+Determines safety status based on ice thickness.
+
+#### `create_clients()`
+Creates IoT Hub device clients using connection strings.
+
+#### `main()`
+Runs the simulation loop and sends data continuously.
+
+---
+
+## 7. Sensor Data Format
+
+### JSON Schema
+
+Each message contains:
+
+- location  
+- iceThickness  
+- surfaceTemperature  
+- snowAccumulation  
+- externalTemperature  
+- status  
+- timestamp  
+
+---
+
+### Example Output
+
+```json
+{
+  "location": "Dow's Lake",
+  "iceThickness": 32.4,
+  "surfaceTemperature": -4.1,
+  "snowAccumulation": 2.5,
+  "externalTemperature": -10.2,
+  "timestamp": "2026-04-19T01:33:29.268679+00:00"
+}
+```
+
+## 8. Troubleshooting
+
+### Issue 1: ModuleNotFoundError
+
+**Cause:** Required package is not installed  
+
+**Solution:**
+```bash
+python -m pip install python-dotenv azure-iot-device
+```
+
+### Issue 2: Missing connection string
+
+**Cause:** `.env` file is missing or not configured  
+
+**Solution:**
+- Make sure a `.env` file exists in the project root  
+- Fill in all connection string values  
+- Ensure variable names match the code  
+
+---
+
+### Issue 3: IoT Hub connection failed
+
+**Cause:** Invalid or incorrect connection string  
+
+**Solution:**
+- Verify connection strings in Azure IoT Hub  
+- Regenerate keys if necessary  
+- Check device registration  
+
+---
+
+### Issue 4: Data not sending
+
+**Cause:** Device client is not connected  
+
+**Solution:**
+- Ensure `client.connect()` runs successfully  
+- Check internet connection  
+- Verify IoT Hub status  
+
+---
+
+### Issue 5: Environment variables not loading
+
+**Cause:** `.env` file not detected  
+
+**Solution:**
+- Ensure `.env` file is in the same directory as the script  
+- Check that `load_dotenv()` is called in the code  
+
+
+
+
