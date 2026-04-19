@@ -8,7 +8,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# 从 .env 读取连接字符串
 DEVICE_CONNECTIONS = {
     "Dow's Lake": os.getenv("DEVICE_CONNECTION_STRING_DOW"),
     "Fifth Avenue": os.getenv("DEVICE_CONNECTION_STRING_FIFTH"),
